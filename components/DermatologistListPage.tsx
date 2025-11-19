@@ -4,7 +4,7 @@
 import React, { useState, useMemo } from 'react';
 import { sortedCountries } from './CountryDropdown'; // Reusing for manual search block
 import { BackArrowIcon } from './icons';
-import { GenerateContentResponse, GroundingChunk, LatLng } from '@google/genai';
+import type { GenerateContentResponse, GroundingChunk, LatLng } from '@google/genai';
 import DermatologistCard from './DermatologistCard'; // Import the new DermatologistCard
 
 // --- Types and Interfaces ---
@@ -506,17 +506,17 @@ const DermatologistListPage: React.FC<DermatologistListPageProps> = ({
                 
                 {/* BLOC 1 : Autour de moi (Compact) */}
                 <div className="bg-[#F0FDFA] border border-[#D1FAE6] rounded-2xl p-5 flex flex-col shadow-sm">
-                    <h3 className="text-lg font-bold font-['Poppins'] text-[#0A2840] mb-2 flex items-center gap-2">
+                    <h3 className="text-lg font-bold font-sans text-[#0A2840] mb-2 flex items-center gap-2">
                         📍 Autour de moi
                     </h3>
-                    <p className="text-xs text-[#195E49] mb-3 font-['Inter'] flex-grow">
+                    <p className="text-xs text-[#195E49] mb-3 font-sans flex-grow">
                         Recherche géolocalisée (10-15 km).
                     </p>
                     {geoError && <p className="text-red-500 text-xs mb-2">{geoError}</p>}
                     <button
                         onClick={handleGeoSearch}
                         disabled={isLoading}
-                        className="w-full px-4 py-2.5 bg-white border border-[#00B37E] text-[#00B37E] hover:bg-[#00B37E] hover:text{window.aiStudioTheme.darkGreen} rounded-full transition-all duration-200 font-bold text-sm font-['Poppins']"
+                        className="w-full px-4 py-2.5 bg-white border border-[#00B37E] text-[#00B37E] hover:bg-[#00B37E] hover:text-white rounded-full transition-all duration-200 font-bold text-sm font-sans"
                     >
                         Trouver les proches
                     </button>
@@ -524,7 +524,7 @@ const DermatologistListPage: React.FC<DermatologistListPageProps> = ({
 
                 {/* BLOC 2 : Manuel (Compact) */}
                 <div className="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col shadow-sm">
-                    <h3 className="text-lg font-bold font-['Poppins'] text-[#0A2840] mb-2 flex items-center gap-2">
+                    <h3 className="text-lg font-bold font-sans text-[#0A2840] mb-2 flex items-center gap-2">
                          🌍 Par pays et ville
                     </h3>
                     <div className="flex flex-col gap-3">
@@ -532,7 +532,7 @@ const DermatologistListPage: React.FC<DermatologistListPageProps> = ({
                             <select
                                 value={selectedCountry}
                                 onChange={handleCountryChange}
-                                className="px-3 py-2 border border-gray-200 bg-gray-50 text-[#0A2840] text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-[#00B37E] font-['Inter']"
+                                className="px-3 py-2 border border-gray-200 bg-gray-50 text-[#0A2840] text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-[#00B37E] font-sans"
                                 disabled={isLoading}
                             >
                                 <option value="" disabled>Pays</option>
@@ -541,7 +541,7 @@ const DermatologistListPage: React.FC<DermatologistListPageProps> = ({
                             <select
                                 value={selectedCityOption}
                                 onChange={(e) => setSelectedCityOption(e.target.value)}
-                                className="px-3 py-2 border border-gray-200 bg-gray-50 text-[#0A2840] text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-[#00B37E] font-['Inter']"
+                                className="px-3 py-2 border border-gray-200 bg-gray-50 text-[#0A2840] text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-[#00B37E] font-sans"
                                 disabled={!selectedCountry || isLoading}
                             >
                                 <option value="" disabled>Ville</option>
@@ -556,7 +556,7 @@ const DermatologistListPage: React.FC<DermatologistListPageProps> = ({
                                 value={customCityInput}
                                 onChange={(e) => setCustomCityInput(e.target.value)}
                                 placeholder="Nom de la ville..."
-                                className="w-full px-3 py-2 border border-[#00B37E] bg-white text-[#0A2840] text-sm rounded-lg focus:outline-none font-['Inter']"
+                                className="w-full px-3 py-2 border border-[#00B37E] bg-white text-[#0A2840] text-sm rounded-lg focus:outline-none font-sans"
                                 disabled={isLoading}
                             />
                         )}
@@ -564,7 +564,7 @@ const DermatologistListPage: React.FC<DermatologistListPageProps> = ({
                         <button
                             onClick={handleManualSearch}
                             disabled={isManualSearchDisabled}
-                            className="w-full px-4 py-2.5 bg-[#00B37E] text-white rounded-full hover:bg-[#009466] disabled:opacity-50 font-bold text-sm font-['Poppins']"
+                            className="w-full px-4 py-2.5 bg-[#00B37E] text-white rounded-full hover:bg-[#009466] disabled:opacity-50 font-bold text-sm font-sans"
                         >
                             Rechercher
                         </button>

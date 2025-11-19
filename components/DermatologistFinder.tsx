@@ -2,7 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { sortedCountries } from './CountryDropdown'; // Import sortedCountries
 import { BackArrowIcon } from './icons';
-import { LatLng } from '@google/genai'; // Import LatLng type
+import type { LatLng } from '@google/genai'; // Import LatLng type
 
 // Base de données étendue des villes principales pour tous les pays
 const CITY_DATA: Record<string, string[]> = {
@@ -294,7 +294,7 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
             </button>
 
             <div className="w-full text-center mb-4">
-                <p className="text-base md:text-lg font-['Inter'] text-[#195E49]">
+                <p className="text-base md:text-lg font-sans text-[#195E49]">
                     Choisissez une méthode pour localiser un spécialiste :
                 </p>
             </div>
@@ -302,10 +302,10 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
                 {/* BLOC 1 : Autour de moi */}
                 <div className="bg-[#F0FDFA] border border-[#D1FAE6] rounded-2xl p-6 flex flex-col items-center shadow-sm hover:shadow-md transition-shadow">
-                    <h3 className="text-xl font-bold font-['Poppins'] text-[#0A2840] mb-4">
+                    <h3 className="text-xl font-bold font-sans text-[#0A2840] mb-4">
                         📍 Autour de moi
                     </h3>
-                    <p className="text-sm text-[#195E49] mb-6 text-center font-['Inter']">
+                    <p className="text-sm text-[#195E49] mb-6 text-center font-sans">
                         Utilisez votre position actuelle pour trouver les dermatologues dans un rayon de 10-15 km.
                     </p>
                     
@@ -316,7 +316,7 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
                     <button
                         onClick={handleGeoSearch}
                         disabled={isLoading}
-                        className="w-full mt-auto px-6 py-4 bg-white border-2 border-[#00B37E] text-[#00B37E] hover:bg-[#00B37E] hover:text-white rounded-full transition-all duration-200 font-bold font-['Poppins'] shadow-sm"
+                        className="w-full mt-auto px-6 py-4 bg-white border-2 border-[#00B37E] text-[#00B37E] hover:bg-[#00B37E] hover:text-white rounded-full transition-all duration-200 font-bold font-sans shadow-sm"
                     >
                         {isLoading ? "Recherche..." : "Trouver les proches"}
                     </button>
@@ -324,14 +324,14 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
 
                 {/* BLOC 2 : Par pays et ville */}
                 <div className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col shadow-sm hover:shadow-md transition-shadow">
-                     <h3 className="text-xl font-bold font-['Poppins'] text-[#0A2840] mb-4 text-center">
+                     <h3 className="text-xl font-bold font-sans text-[#0A2840] mb-4 text-center">
                         🌍 Par pays et ville
                     </h3>
                     <div className="flex flex-col gap-4 w-full">
                         <select
                             value={selectedCountry}
                             onChange={handleCountryChange}
-                            className="w-full px-4 py-3 border border-gray-200 bg-gray-50 text-[#0A2840] text-base rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B37E]/50 transition-all font-['Inter']"
+                            className="w-full px-4 py-3 border border-gray-200 bg-gray-50 text-[#0A2840] text-base rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B37E]/50 transition-all font-sans"
                             disabled={isLoading}
                         >
                             <option value="" disabled>Pays</option>
@@ -346,7 +346,7 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
                              <select
                                 value={selectedCityOption}
                                 onChange={(e) => setSelectedCityOption(e.target.value)}
-                                className="w-full px-4 py-3 border border-gray-200 bg-gray-50 text-[#0A2840] text-base rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B37E]/50 transition-all font-['Inter']"
+                                className="w-full px-4 py-3 border border-gray-200 bg-gray-50 text-[#0A2840] text-base rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B37E]/50 transition-all font-sans"
                                 disabled={!selectedCountry || isLoading}
                             >
                                 <option value="" disabled>Ville</option>
@@ -363,7 +363,7 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
                                 value={customCityInput}
                                 onChange={(e) => setCustomCityInput(e.target.value)}
                                 placeholder="Nom de la ville..."
-                                className="w-full px-4 py-3 border border-[#00B37E] bg-white text-[#0A2840] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B37E]/30 font-['Inter'] animate-fade-in"
+                                className="w-full px-4 py-3 border border-[#00B37E] bg-white text-[#0A2840] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B37E]/30 font-sans animate-fade-in"
                                 disabled={isLoading}
                             />
                         )}
@@ -371,7 +371,7 @@ const DermatologistFinder: React.FC<DermatologistFinderProps> = ({ onBack, onSea
                         <button
                             onClick={handleManualSearch}
                             disabled={isManualSearchDisabled}
-                            className="w-full mt-2 px-6 py-4 bg-[#00B37E] text-white rounded-full hover:bg-[#009466] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 font-bold font-['Poppins'] shadow-md"
+                            className="w-full mt-2 px-6 py-4 bg-[#00B37E] text-white rounded-full hover:bg-[#009466] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 font-bold font-sans shadow-md"
                         >
                             {isLoading ? "..." : "Rechercher"}
                         </button>
