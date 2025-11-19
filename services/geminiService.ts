@@ -1,21 +1,37 @@
 
-import { GoogleGenAI, Tool, ToolConfig, RetrievalConfig, LatLng, GenerateContentResponse as GeminiGenerateContentResponse } from "@google/genai";
-import { getSystemInstruction } from '../constants'; // Import the function
-import { GeminiContent, GeminiImagePart, GeminiTextPart } from '../types'; // Removed GeminiVideoPart
+import type { GoogleGenAI, Tool, ToolConfig, LatLng, GenerateContentResponse as GeminiGenerateContentResponse } from "@google/genai";
+import { getSystemInstruction } from '../constants';
+import { GeminiContent, GeminiImagePart, GeminiTextPart } from '../types';
 
-if (!process.env.API_KEY) {
-    throw new Error("API_KEY environment variable not set");
-}
+const runtimeProcessEnv = typeof process !== 'undefined' ? process.env : undefined;
 
-let ai: GoogleGenAI | null = null; // Initialize lazily
+const getGeminiApiKey = (): string | undefined => {
+    return (
+        import.meta.env.VITE_GEMINI_API_KEY ||
+        runtimeProcessEnv?.VITE_GEMINI_API_KEY ||
+        runtimeProcessEnv?.GEMINI_API_KEY ||
+        runtimeProcessEnv?.API_KEY ||
+        undefined
+    );
+};
+
+let aiPromise: Promise<GoogleGenAI> | null = null; // Initialize lazily
 
 // Function to get or create the GoogleGenAI client
-const getGeminiClient = () => {
-    // Recreate the client each time to ensure it uses the most up-to-date API key
-    // This addresses the race condition mentioned in the guidelines for Veo video generation,
-    // and applies generally for dynamic API key selection.
-    ai = new GoogleGenAI({ apiKey: process.env.API_KEY! });
-    return ai;
+const getGeminiClient = async (): Promise<GoogleGenAI> => {
+    const apiKey = getGeminiApiKey();
+
+    if (!apiKey) {
+        throw new Error("API_ERROR: Clé API Gemini manquante. Définissez VITE_GEMINI_API_KEY dans vos variables d'environnement publiques (ex. Vercel) pour activer les fonctionnalités IA.");
+    }
+
+    // Lazy-load the SDK only when a feature actually needs it. This prevents browsers from evaluating
+    // the library (and its env lookups) during initial page load when no API key is present.
+    if (!aiPromise) {
+        aiPromise = import("@google/genai").then(({ GoogleGenAI }) => new GoogleGenAI({ apiKey }));
+    }
+
+    return aiPromise;
 };
 
 
@@ -43,8 +59,7 @@ export const generateResponse = async (
     newUserText: string,
     imageFiles?: File[] | null
 ): Promise<{text: string; groundingUrls?: {uri: string; title?: string}[]}> => {
-
-    const aiClient = getGeminiClient(); // Get the client
+    const aiClient = await getGeminiClient(); // Get the client
 
     const userParts: (GeminiTextPart | GeminiImagePart)[] = [{ text: newUserText }];
 
@@ -168,7 +183,7 @@ export const searchDermatologistsWithMaps = async (
     city: string,
     userLatLng?: LatLng | null
 ): Promise<GeminiGenerateContentResponse> => {
-    const aiClient = getGeminiClient();
+    const aiClient = await getGeminiClient();
 
     const tools: Tool[] = [{ googleMaps: {} }];
     const toolConfig: ToolConfig = {};

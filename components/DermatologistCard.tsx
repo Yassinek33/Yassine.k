@@ -7,10 +7,9 @@ interface DermatologistCardProps {
     dermatologist: DisplayableDermatologist;
 }
 
-// Assume process.env.REACT_APP_GOOGLE_MAPS_STATIC_API_KEY is available and valid
-// This key is separate from the GoogleGenAI API_KEY and would need to be configured
-// in your project's environment variables for the Google Maps Static API.
-const GOOGLE_MAPS_STATIC_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_STATIC_API_KEY || ''; 
+// This key is separate from the GoogleGenAI API key and needs to be exposed publicly (VITE_ prefix)
+const runtimeProcessEnv = typeof process !== 'undefined' ? process.env : undefined;
+const GOOGLE_MAPS_STATIC_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_STATIC_API_KEY || runtimeProcessEnv?.VITE_GOOGLE_MAPS_STATIC_API_KEY || '';
 
 const getStaticMapImageUrl = (lat: number, lng: number, apiKey: string): string => {
     const size = '300x150'; // Adjust size as needed
@@ -123,7 +122,7 @@ const DermatologistCard: React.FC<DermatologistCardProps> = ({ dermatologist }) 
                     <p className="font-semibold flex items-center gap-1">
                         <StarIconSVG /> Avis:
                     </p>
-                    <ul className="list-disc list-inside ml-4 text-xs text-gray-600 space-y-0.5">
+                    <ul className="list-disc list-inside ml-4 text-xs text-gray-600 space-y-1">
                         {reviewSnippets.map((review, idx) => (
                             <li key={idx}>
                                 <a 

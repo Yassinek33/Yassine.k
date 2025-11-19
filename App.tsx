@@ -7,13 +7,15 @@ import ContactPage from './components/ContactPage';
 import DictionaryPage from './components/DictionaryPage';
 import InfoPage from './components/InfoPage';
 import { appConfig } from './config';
-import { PageConfig } from './types';
+import { PageConfig, UserProfile } from './types';
 import MinorCheckPopup from './components/MinorCheckPopup';
 import DermatologistFinder from './components/DermatologistFinder';
 import DermatologistListPage from './components/DermatologistListPage';
 import { DermoCheckLogo } from './components/icons';
 import { searchDermatologistsWithMaps } from './services/geminiService';
-import { GenerateContentResponse, LatLng } from '@google/genai';
+import type { GenerateContentResponse, LatLng } from '@google/genai';
+import { filterNavItemsForProfile, getRestrictedRedirectPageId, isPageAllowedForProfile } from './utils/userAccess';
+import { getStoredUserProfile, persistUserProfile, clearStoredUserProfile } from './utils/storage';
 
 // --- Icons for Menu ---
 const MenuIcon = () => (
@@ -29,8 +31,6 @@ const XIcon = () => (
 );
 
 type PageId = string;
-type UserProfile = 'adult' | 'minor' | null;
-
 const NavItem: React.FC<{ label: string; active: boolean; onClick: () => void; mobile?: boolean }> = ({ label, active, onClick, mobile }) => {
     // Desktop styles (Dark text on Light Green header)
     const desktopBase = "px-3 py-2 text-base font-medium transition-all duration-200 ease-in-out rounded-xl whitespace-nowrap border border-transparent";
@@ -59,9 +59,7 @@ const NavItem: React.FC<{ label: string; active: boolean; onClick: () => void; m
 
 const App: React.FC = () => {
     const [currentPageId, setCurrentPageId] = useState<PageId>('home');
-    const [userProfile, setUserProfile] = useState<UserProfile>(() => {
-        return (localStorage.getItem('dermo_user_profile') as UserProfile) || null;
-    });
+    const [userProfile, setUserProfile] = useState<UserProfile>(() => getStoredUserProfile());
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     // States for "Trouver un Dermato" feature
@@ -72,9 +70,7 @@ const App: React.FC = () => {
     const [lastSearchLocation, setLastSearchLocation] = useState<LatLng | null>(null);
 
     useEffect(() => {
-        if (userProfile) {
-            localStorage.setItem('dermo_user_profile', userProfile);
-        }
+        persistUserProfile(userProfile);
     }, [userProfile]);
 
     const navigateTo = useCallback((pageId: PageId) => {
@@ -136,15 +132,7 @@ const App: React.FC = () => {
 
     const getVisibleNavItems = useMemo(() => {
         const allItems = appConfig.app.layout.header.nav;
-        const isMinor = userProfile === 'minor';
-        
-        return allItems.filter(item => {
-            // Rule: "Auto analyse" MUST NOT be visible for minors
-            if (isMinor && item.id === 'questionnaire') {
-                return false;
-            }
-            return true;
-        });
+        return filterNavItemsForProfile(allItems, userProfile);
     }, [userProfile]);
 
     const currentPageConfig = useMemo(() => appConfig.app.pages.find(p => p.id === currentPageId), [currentPageId]);
@@ -154,11 +142,9 @@ const App: React.FC = () => {
             return <div className="text-center text-red-600">Page non trouvée.</div>;
         }
 
-        // STRICT Security check for Minors accessing Questionnaire
-        if (userProfile === 'minor' && currentPageId === 'questionnaire') {
-             // Use setTimeout to avoid React render cycle issues when navigating during render
-             setTimeout(() => navigateTo('find-dermatologist'), 0);
-             return null; // Don't render anything while redirecting
+        if (userProfile && !isPageAllowedForProfile(currentPageId, userProfile)) {
+            setTimeout(() => navigateTo(getRestrictedRedirectPageId(userProfile)), 0);
+            return null;
         }
 
         switch (currentPageConfig.id) {
@@ -315,7 +301,7 @@ const App: React.FC = () => {
                      </div>
                     <button 
                         onClick={() => {
-                            localStorage.removeItem('dermo_user_profile');
+                            clearStoredUserProfile();
                             setUserProfile(null);
                             setIsMobileMenuOpen(false);
                             navigateTo('home');

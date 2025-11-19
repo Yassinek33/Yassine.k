@@ -156,3 +156,5 @@ export interface QuestionnaireStep {
   placeholder?: string;
   helper?: string;
 }
+
+export type UserProfile = 'adult' | 'minor' | null;

@@ -737,15 +737,15 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ config }) => {
 
                     {currentAiMessage.text.includes("Cette auto-analyse concerne :") ? (
                         <div className="text-center mb-8 animate-fade-in">
-                            <h1 className="text-2xl md:text-3xl font-semibold leading-tight mb-4 font-['Poppins'] text-[#0A2840]">
+                            <h1 className="text-2xl md:text-3xl font-semibold leading-tight mb-4 font-sans text-[#0A2840]">
                                 DermoCheck – analyse rapide de votre peau en ligne
                             </h1>
-                            <p className="text-base md:text-lg font-normal leading-relaxed mb-6 font-['Inter'] text-[#195E49]">
+                            <p className="text-base md:text-lg font-normal leading-relaxed mb-6 font-sans text-[#195E49]">
                                 Répondez à quelques <strong>questions simples et visuelles</strong> pour mieux comprendre l’état de votre peau.
                                 <br className="hidden md:block" />
                                 DermoCheck vous guide pas à pas et vous aide à repérer les <strong>signes qui nécessitent l’avis d’un dermatologue</strong>.
                             </p>
-                            <p className="text-base md:text-lg font-medium font-['Inter'] text-[#0A2840]">
+                            <p className="text-base md:text-lg font-medium font-sans text-[#0A2840]">
                                 Choisissez pour qui vous souhaitez lancer l’analyse :
                             </p>
                         </div>
@@ -903,7 +903,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ config }) => {
                     {/* Popup Card */}
                     <div 
                         ref={initialWarningModalRef} 
-                        className="relative w-full max-w-lg bg-gradient-to-b from-[#D1FAE6] to-[#A8E6CF] rounded-[16px] shadow-2xl p-8 flex flex-col items-center text-center transform transition-all duration-500 ease-out animate-fade-in"
+                        className="relative w-full max-w-lg bg-gradient-to-b from-[#D1FAE6] to-[#A8E6CF] rounded-2xl shadow-2xl p-8 flex flex-col items-center text-center transform transition-all duration-500 ease-out animate-fade-in"
                         style={{ 
                             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1) inset'
                         }}
@@ -915,12 +915,12 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ config }) => {
                         </div>
 
                         {/* Title */}
-                        <h2 id="initial-warning-title" className="text-2xl font-bold text-[#063E2E] mb-6 font-['Poppins'] tracking-tight">
+                        <h2 id="initial-warning-title" className="text-2xl font-bold text-[#063E2E] mb-6 font-sans tracking-tight">
                             Avertissement médical
                         </h2>
 
                         {/* Text Content - Centered, readable, spaced */}
-                        <div className="space-y-6 text-[#063E2E] text-base md:text-lg font-medium leading-relaxed font-['Poppins']">
+                        <div className="space-y-6 text-[#063E2E] text-base md:text-lg font-medium leading-relaxed font-sans">
                             <p>
                                 Les informations fournies par DermoCheck sont données à titre indicatif et ne remplacent pas une consultation médicale.
                             </p>
@@ -934,7 +934,7 @@ const Questionnaire: React.FC<QuestionnaireProps> = ({ config }) => {
 
                         {/* Close Button */}
                         <button 
-                            className="mt-8 bg-white text-[#063E2E] text-base font-bold py-3 px-12 rounded-[12px] shadow-md hover:shadow-lg hover:bg-gray-50 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#063E2E]/50" 
+                            className="mt-8 bg-white text-[#063E2E] text-base font-bold py-3 px-12 rounded-xl shadow-md hover:shadow-lg hover:bg-gray-50 transform hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#063E2E]/50" 
                             onClick={() => setShowInitialWarningPopup(false)}
                             aria-label="Fermer l'avertissement et commencer"
                         >
